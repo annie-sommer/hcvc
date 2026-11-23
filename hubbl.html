@@ -6,19 +6,24 @@
 <title>Hubbl · HCVC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".glass a, .pager a"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="narrow">
-<header class="site-header">
-  <div class="wrap">
-    <a class="mark" href="index.html">HCVC</a>
-    <nav aria-label="Primary">
-      <a href="about.html">About</a>
-      <a href="polymarket.html" aria-current="page">Investments</a>
-      <a href="news.html">News</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap investment">
+<body style="--art:url(assets/hubbl.png)">
+<nav class="glass" aria-label="Primary">
+  <a class="mark" href="index.html">HCVC</a>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="polymarket.html" aria-current="true">Investments</a>
+        <ul class="sub">
+          <li><a href="polymarket.html">Polymarket</a></li>
+          <li><a href="hubbl.html" aria-current="page">Hubbl</a></li>
+          <li><a href="dimensional.html">Dimensional</a></li>
+        </ul>
+    </li>
+    <li><a href="news.html">News</a></li>
+  </ul>
+</nav>
+<main class="page">
   <article>
     <img class="pill" src="assets/hubbl.png" alt="Painted collage of a moon, satellites, and a grand hall">
     <div class="brand-slot"><img src="assets/hubbl-logo.svg" alt="Hubbl" width="500" height="116"></div>
