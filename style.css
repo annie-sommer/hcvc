@@ -4,9 +4,7 @@
   --accent: #5043df;
   --rule: rgba(17, 25, 29, .14);
   --nav-left: 24px;
-  --nav-w: 232px;
-  --gap: 64px;
-  --edge: calc(var(--nav-left) + var(--nav-w) + var(--gap));
+  --rail-clear: 240px;   /* space kept clear on both sides of the page column */
 
   --fs-body: 22px;  --lh-body: 34px;
   --fs-quote: 28px; --lh-quote: 40px;
@@ -47,8 +45,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Liquid-glass nav ---------- */
 .glass {
-  position: fixed; top: var(--nav-left); left: var(--nav-left); width: var(--nav-w);
-  padding: var(--s2); z-index: 10; border-radius: 28px;
+  position: fixed; top: 50%; left: var(--nav-left); transform: translateY(-50%);
+  padding: var(--s1); z-index: 10; border-radius: 999px;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255,255,255,.65);
@@ -61,21 +59,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(255,255,255,.9); }
 }
-.glass ul { list-style: none; position: relative; }
+.glass ul { list-style: none; position: relative; display: flex; flex-direction: column; gap: 4px; }
 .glass a {
-  position: relative; display: block; padding: 4px var(--s2); border-radius: 16px;
-  font-size: var(--fs-nav); line-height: var(--lh-nav);
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 999px;
   transition: background .12s linear, box-shadow .12s linear;
 }
 .glass a:hover { background: rgba(255,255,255,.45); }
 .glass a[aria-current] { background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(17,25,29,.1); }
-.glass a:not(.mark) { display: flex; align-items: center; gap: 12px; }
-.ico { width: 24px; height: 24px; flex: none; }
-.glass .mark { font-size: 36px; line-height: 48px; margin-bottom: var(--s1); }
-.glass .mark[aria-current] { background: none; box-shadow: none; }
+.ico { width: 28px; height: 28px; flex: none; }
 
 /* ---------- Page column ---------- */
-.page { margin-left: var(--edge); width: min(952px, 100vw - var(--edge) - var(--s5)); padding: var(--s8) 0 var(--s12); }
+.page { margin-inline: auto; width: min(952px, 100vw - 2 * var(--rail-clear)); padding: var(--s8) 0 var(--s12); }
 
 .pill { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; background: rgba(255,255,255,.5); }
 .home .pill { view-transition-name: pill; }
@@ -149,12 +144,10 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
-  .glass { top: auto; left: 16px; right: 16px; bottom: 16px; width: auto; padding: var(--s1); border-radius: 24px; }
-  .glass .mark { display: none; }
-  .glass ul { display: flex; justify-content: space-around; }
-  .glass a { font-size: 18px; line-height: 32px; padding: 4px 12px; gap: 8px; }
-  .ico { width: 22px; height: 22px; }
-  .page { margin-left: 20px; width: calc(100vw - 40px); padding: var(--s5) 0 128px; }
+  .glass { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); }
+  .glass ul { flex-direction: row; }
+  .ico { width: 24px; height: 24px; }
+  .page { width: calc(100vw - 40px); padding: var(--s5) 0 128px; }
   .sheet { padding: var(--s3); border-radius: 28px; }
 }
 @media (max-width: 640px) {
@@ -162,21 +155,28 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
   .simple h1, .investments h1 { font-size: 48px; line-height: 56px; }
 }
 
-/* ---------- Icon-only nav, centered dock (overrides above) ---------- */
-.glass { top: auto; bottom: 24px; left: 50%; right: auto; width: auto; transform: translateX(-50%); padding: 8px; border-radius: 999px; }
-.glass .mark { display: none; }
-.glass ul { display: flex; gap: 4px; justify-content: center; }
-.glass a:not(.mark) { padding: 12px; border-radius: 999px; gap: 0; justify-content: center; }
-.glass a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ico { width: 28px; height: 28px; }
-.page { margin-inline: auto; width: min(952px, 100vw - 40px); padding-bottom: 160px; }
 
-/* ---------- Vertical icon rail, centered on the left edge ---------- */
-.glass { top: 50%; bottom: auto; left: 24px; transform: translateY(-50%); }
-.glass ul { flex-direction: column; }
-.page { width: min(952px, 100vw - 240px); padding-bottom: 96px; }
-@media (max-width: 900px) {
-  .glass { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); }
-  .glass ul { flex-direction: row; }
-  .page { width: calc(100vw - 40px); padding-bottom: 128px; }
+/* ---------- Home hero: the pill is a poker table ---------- */
+.home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.home h1 { font-size: clamp(64px, 8vw, 112px); line-height: .92; letter-spacing: -.02em; margin-bottom: var(--s5); }
+
+.table {
+  position: relative; width: 100%; padding: 14px; border-radius: 999px;
+  /* the rail: dark padded leather with a lit top edge */
+  background: linear-gradient(180deg, #3d2c24 0%, #1d1512 52%, #2c1f19 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.2),
+    inset 0 -3px 6px rgba(0,0,0,.5),
+    0 36px 60px -24px rgba(17,25,29,.5),
+    0 8px 18px rgba(17,25,29,.16);
 }
+/* stitching along the rail */
+.table::before {
+  content: ""; position: absolute; inset: 6px; border-radius: inherit; pointer-events: none;
+  border: 1px dashed rgba(255,255,255,.22);
+}
+/* the felt: where the video plays */
+.felt { position: relative; aspect-ratio: 2 / 1; border-radius: 999px; overflow: hidden; background: #10171a; box-shadow: 0 0 0 1px rgba(0,0,0,.65); }
+.felt video, .felt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* soft vignette so the image sits down into the table */
+.felt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 48px rgba(0,0,0,.4); }
