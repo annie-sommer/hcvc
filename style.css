@@ -13,7 +13,7 @@
   --fs-nav: 26px;   --lh-nav: 40px;
 
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s8: 64px; --s12: 96px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.3, 0, .2, 1);
   --glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
   --glass-edge: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 12px 36px rgba(17,25,29,.12), 0 1px 2px rgba(17,25,29,.08);
 }
@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .glass a {
   position: relative; display: block; padding: 4px var(--s2); border-radius: 16px;
   font-size: var(--fs-nav); line-height: var(--lh-nav);
-  transition: background .3s var(--ease), box-shadow .3s var(--ease);
+  transition: background .12s linear, box-shadow .12s linear;
 }
 .glass a:hover { background: rgba(255,255,255,.45); }
 .glass a[aria-current] { background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(17,25,29,.1); }
@@ -87,10 +87,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s2);
   border-radius: 32px; color: var(--ink);
   background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.7);
-  transition: background .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+  transition: background .15s linear, box-shadow .15s linear;
 }
-.card:hover, .card:focus-visible { background: rgba(255,255,255,.78); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(17,25,29,.12); }
-.thumb { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; filter: grayscale(1) contrast(.95); transition: filter .6s var(--ease); }
+.card:hover, .card:focus-visible { background: rgba(255,255,255,.78); box-shadow: 0 16px 40px rgba(17,25,29,.12); }
+.thumb { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; filter: grayscale(1) contrast(.95); transition: filter .2s linear; }
 .card:hover .thumb, .card:focus-visible .thumb { filter: none; }
 @media (hover: none) { .thumb { filter: none; } }
 .card-brand { height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -114,7 +114,7 @@ dialog::backdrop { background: rgba(17,25,29,.3); -webkit-backdrop-filter: blur(
   border: 1px solid rgba(255,255,255,.8); box-shadow: var(--glass-edge), 0 30px 80px rgba(17,25,29,.25);
   overscroll-behavior: contain;
 }
-.close { position: sticky; top: 0; float: right; z-index: 2; padding: 4px var(--s2); margin: calc(var(--s1) * -1) calc(var(--s1) * -1) 0 var(--s2); border-radius: 999px; font-size: 20px; line-height: 32px; background: rgba(255,255,255,.8); box-shadow: 0 1px 3px rgba(17,25,29,.15); transition: background .25s; }
+.close { position: sticky; top: 0; float: right; z-index: 2; padding: 4px var(--s2); margin: calc(var(--s1) * -1) calc(var(--s1) * -1) 0 var(--s2); border-radius: 999px; font-size: 20px; line-height: 32px; background: rgba(255,255,255,.8); box-shadow: 0 1px 3px rgba(17,25,29,.15); transition: background .12s linear; }
 .close:hover { background: #fff; }
 dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 .pane .brand-slot { height: 128px; margin-top: var(--s3); display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -125,19 +125,19 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 .narrative h2 u { text-underline-offset: 4px; }
 .narrative p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s2); }
 .modal-nav { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-nav); line-height: var(--lh-nav); }
-.modal-nav button { transition: color .25s; }
+.modal-nav button { transition: color .12s linear; }
 .modal-nav button:hover { color: var(--accent); }
 .modal-nav .count { font-size: var(--fs-body); font-weight: 400; }
 
 /* ---------- Transitions ---------- */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
-::view-transition-group(pill), ::view-transition-group(art) { animation-duration: .65s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: var(--ease); }
+::view-transition-group(pill), ::view-transition-group(art) { animation-duration: .3s; animation-timing-function: var(--ease); }
 @supports not (view-transition-name: none) {
-  body { animation: fade .4s ease both; }
-  dialog[open] .sheet { animation: pop .35s var(--ease) both; }
+  body { animation: fade .18s ease both; }
+  dialog[open] .sheet { animation: pop .2s var(--ease) both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
