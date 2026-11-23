@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investments · HCVC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".glass a"},"eagerness":"moderate"}]}</script>
+</head>
+<body style="--art:url(assets/polymarket.png)">
+<nav class="glass" aria-label="Primary">
+  <a class="mark" href="index.html">HCVC</a>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="investments.html" aria-current="page">Investments</a></li>
+    <li><a href="news.html">News</a></li>
+  </ul>
+</nav>
+<main class="page investments">
+  <h1>Investments</h1>
+  <ul class="cards">
+    <li><a class="card" href="#polymarket" data-id="polymarket">
+      <img class="thumb" src="assets/polymarket.png" alt="Painted collage of a futuristic city and people at a market table">
+      <div class="card-brand"><img src="assets/polymarket-logo.svg" alt="Polymarket" width="515" height="95"></div>
+      <p class="card-title">When others didn&rsquo;t, I doubled down on what became Polymarket.</p>
+    </a></li>
+    <li><a class="card" href="#hubbl" data-id="hubbl">
+      <img class="thumb" src="assets/hubbl.png" alt="Painted collage of a moon, satellites, and a grand hall">
+      <div class="card-brand"><img src="assets/hubbl-logo.svg" alt="Hubbl" width="500" height="116"></div>
+      <p class="card-title">Space has always been the focus of the dream.</p>
+    </a></li>
+    <li><a class="card" href="#dimensional" data-id="dimensional">
+      <img class="thumb" src="assets/dimensional.png" alt="Painted collage of robots, workshops, and a futuristic city">
+      <div class="card-brand"><span class="wordmark">DIMENSIONAL</span></div>
+      <p class="card-title">Robotics OS</p>
+    </a></li>
+  </ul>
+</main>
+
+<dialog id="modal" aria-label="Investment details">
+  <div class="sheet">
+    <button class="close" type="button" data-close>Close</button>
+    <article class="pane" data-id="polymarket" hidden>
+      <img class="pill art-img" src="assets/polymarket.png" alt="Painted collage of a futuristic city and people at a market table">
+      <div class="brand-slot"><img src="assets/polymarket-logo.svg" alt="Polymarket" width="515" height="95"></div>
+      <div class="narrative">
+        <h2>When others didn&rsquo;t, <u>I doubled down</u> on what became Polymarket.</h2>
+        <p>When we met, Shayne was 18 years old; we were both walking the floor of a conference, and we sparked a conversation that lasted three hours. When the conference closed, we continued talking on the phone for another hour that night. I called friends the next morning, I was certain of my read, "This guy is a superstar." Wire sent.</p>
+        <p>His first project struggled, money ran dry. It was time to pivot. We understood the news and polling aren't motivated to find truth, but money is. If we created a market where the reward for correctly predicting the future was profit, then current odds would represent the most accurate understanding of an event's probability. The market would tell the truth, and people would come to us to find it.</p>
+      </div>
+    </article>
+    <article class="pane" data-id="hubbl" hidden>
+      <img class="pill art-img" src="assets/hubbl.png" alt="Painted collage of a moon, satellites, and a grand hall">
+      <div class="brand-slot"><img src="assets/hubbl-logo.svg" alt="Hubbl" width="500" height="116"></div>
+      <div class="narrative">
+        <h2>Space has always been the focus of the dream.</h2>
+        <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
+        <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
+        <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
+      </div>
+    </article>
+    <article class="pane" data-id="dimensional" hidden>
+      <img class="pill art-img" src="assets/dimensional.png" alt="Painted collage of robots, workshops, and a futuristic city">
+      <div class="brand-slot"><span class="wordmark">DIMENSIONAL</span></div>
+      <div class="narrative">
+        <h2>Robotics OS</h2>
+        <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
+        <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
+        <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
+      </div>
+    </article>
+    <div class="modal-nav">
+      <button type="button" data-step="-1">Back</button>
+      <span class="count" aria-live="polite"></span>
+      <button type="button" data-step="1">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const order = ['polymarket', 'hubbl', 'dimensional'];
+  const dlg = document.getElementById('modal');
+  const sheet = dlg.querySelector('.sheet');
+  const panes = [...dlg.querySelectorAll('.pane')];
+  const count = dlg.querySelector('.count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = null;
+
+  const card = id => document.querySelector('.card[data-id="' + id + '"]');
+  const thumb = id => card(id).querySelector('.thumb');
+  const vt = fn => {
+    if (document.startViewTransition && !reduce.matches) return document.startViewTransition(fn);
+    fn();
+    return null;
+  };
+
+  function show(id) {
+    current = id;
+    panes.forEach(p => { p.hidden = p.dataset.id !== id; });
+    count.textContent = (order.indexOf(id) + 1) + ' of ' + order.length;
+    sheet.scrollTop = 0;
+    history.replaceState(null, '', '#' + id);
+  }
+
+  function openModal(id) {
+    const img = thumb(id);
+    img.style.viewTransitionName = 'art';
+    vt(() => {
+      img.style.viewTransitionName = '';
+      show(id);
+      if (!dlg.open) dlg.showModal();
+    });
+  }
+
+  function closeModal() {
+    const id = current;
+    const img = thumb(id);
+    const t = vt(() => {
+      dlg.close();
+      img.style.viewTransitionName = 'art';
+    });
+    const done = () => { img.style.viewTransitionName = ''; card(id).focus({ preventScroll: true }); };
+    if (t) t.finished.then(done, done); else done();
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  function step(dir) {
+    const next = order[(order.indexOf(current) + dir + order.length) % order.length];
+    vt(() => show(next));
+  }
+
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', e => { e.preventDefault(); openModal(c.dataset.id); });
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close]')) closeModal();
+    const s = e.target.closest('[data-step]');
+    if (s) step(Number(s.dataset.step));
+  });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+
+  const hash = location.hash.slice(1);
+  if (order.includes(hash)) { show(hash); dlg.showModal(); }
+})();
+</script>
+</body>
+</html>
