@@ -1,4 +1,4 @@
-/* HCVC prototype — left glass nav, cross-page transitions */
+/* HCVC prototype — glass nav, investment cards + modal, page transitions */
 :root {
   --ink: #11191d;
   --accent: #5043df;
@@ -14,6 +14,8 @@
 
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s8: 64px; --s12: 96px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 12px 36px rgba(17,25,29,.12), 0 1px 2px rgba(17,25,29,.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,11 +26,11 @@ body {
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 500;
   background:
-    radial-gradient(60% 50% at 15% 0%, rgba(80, 67, 223, .16), transparent 70%),
-    radial-gradient(50% 45% at 100% 100%, rgba(224, 150, 110, .18), transparent 70%),
-    #f6f5f9;
+    radial-gradient(60% 50% at 15% 0%, rgba(80,67,223,.14), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, rgba(224,150,110,.18), transparent 70%),
+    #ebe9e4;
 }
-/* each page's own artwork, blurred, becomes the light the glass picks up */
+body:has(dialog[open]) { overflow: hidden; }
 body::before {
   content: "";
   position: fixed;
@@ -36,132 +38,123 @@ body::before {
   z-index: -1;
   background: var(--art, none) center / cover;
   filter: blur(70px) saturate(1.3);
-  opacity: .5;
+  opacity: .45;
 }
 
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
 /* ---------- Liquid-glass nav ---------- */
 .glass {
-  position: fixed;
-  top: var(--nav-left);
-  left: var(--nav-left);
-  width: var(--nav-w);
-  padding: var(--s2);
-  z-index: 10;
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.2));
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, .65);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.9),
-    inset 0 -1px 0 rgba(255,255,255,.25),
-    0 12px 36px rgba(17, 25, 29, .12),
-    0 1px 2px rgba(17, 25, 29, .08);
+  position: fixed; top: var(--nav-left); left: var(--nav-left); width: var(--nav-w);
+  padding: var(--s2); z-index: 10; border-radius: 28px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: var(--glass-edge);
 }
-/* specular highlight */
 .glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,.55), transparent 60%);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(255,255,255,.88); }
+  .glass { background: rgba(255,255,255,.9); }
 }
-
 .glass ul { list-style: none; position: relative; }
 .glass a {
-  position: relative;
-  display: block;
-  padding: 4px var(--s2);
-  border-radius: 16px;
-  font-size: var(--fs-nav);
-  line-height: var(--lh-nav);
-  transition: background .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+  position: relative; display: block; padding: 4px var(--s2); border-radius: 16px;
+  font-size: var(--fs-nav); line-height: var(--lh-nav);
+  transition: background .3s var(--ease), box-shadow .3s var(--ease);
 }
 .glass a:hover { background: rgba(255,255,255,.45); }
-.glass a[aria-current] {
-  background: rgba(255,255,255,.62);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(17,25,29,.1);
-}
-.glass .mark { font-size: 36px; line-height: 48px; padding-bottom: 0; margin-bottom: var(--s1); }
+.glass a[aria-current] { background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(17,25,29,.1); }
+.glass .mark { font-size: 36px; line-height: 48px; margin-bottom: var(--s1); }
 .glass .mark[aria-current] { background: none; box-shadow: none; }
-.glass .sub { margin: 2px 0 var(--s1) var(--s2); }
-.glass .sub a { font-size: 20px; line-height: 32px; font-weight: 400; padding-block: 2px; }
-.glass .sub a[aria-current] { color: var(--accent); font-weight: 500; }
 
 /* ---------- Page column ---------- */
-.page {
-  margin-left: var(--edge);
-  width: min(952px, 100vw - var(--edge) - var(--s5));
-  padding: var(--s8) 0 var(--s12);
+.page { margin-left: var(--edge); width: min(952px, 100vw - var(--edge) - var(--s5)); padding: var(--s8) 0 var(--s12); }
+
+.pill { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; background: rgba(255,255,255,.5); }
+.home .pill { view-transition-name: pill; }
+.home h1 { font-weight: 500; font-size: clamp(72px, 9vw, 128px); line-height: .86; margin-bottom: var(--s4); }
+.simple h1, .investments h1 { font-weight: 500; font-size: 64px; line-height: 72px; }
+.simple p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
+
+/* ---------- Investment cards ---------- */
+.cards { list-style: none; margin-top: var(--s5); display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: var(--s3); }
+.card {
+  display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s2);
+  border-radius: 32px; color: var(--ink);
+  background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.7);
+  transition: background .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.card:hover, .card:focus-visible { background: rgba(255,255,255,.78); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(17,25,29,.12); }
+.thumb { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; filter: grayscale(1) contrast(.95); transition: filter .6s var(--ease); }
+.card:hover .thumb, .card:focus-visible .thumb { filter: none; }
+@media (hover: none) { .thumb { filter: none; } }
+.card-brand { height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.card-brand img { max-width: 80%; max-height: 40px; }
+.card-brand .wordmark { font-size: 32px; line-height: 56px; }
+.card-title {
+  font-family: 'Funnel Sans', 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;
+  padding: 0 var(--s1) var(--s1);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-.pill {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  border-radius: 999px;
-  background: rgba(255,255,255,.5);
-  view-transition-name: pill;
-}
-
-/* Home */
-.home h1 {
-  font-weight: 500;
-  font-size: clamp(72px, 9vw, 128px);
-  line-height: .86;
-  margin-bottom: var(--s4);
-}
-
-/* Investments */
-.brand-slot { height: 128px; margin-top: var(--s3); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.brand-slot img { max-width: 100%; max-height: 116px; }
 .wordmark { font-family: 'Cal Sans', 'Inter', sans-serif; font-weight: 400; font-size: 96px; line-height: 128px; color: var(--ink); white-space: nowrap; }
-.narrative { margin-top: var(--s4); color: var(--ink); max-width: 66ch; }
+
+/* ---------- Modal ---------- */
+dialog { margin: auto; border: 0; padding: 0; background: none; max-width: none; max-height: none; color: inherit; overflow: visible; }
+dialog::backdrop { background: rgba(17,25,29,.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sheet {
+  position: relative; width: min(784px, 100vw - 32px); max-height: calc(100dvh - 48px); overflow: auto;
+  padding: var(--s4); border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.7));
+  border: 1px solid rgba(255,255,255,.8); box-shadow: var(--glass-edge), 0 30px 80px rgba(17,25,29,.25);
+  overscroll-behavior: contain;
+}
+.close { position: sticky; top: 0; float: right; z-index: 2; padding: 4px var(--s2); margin: calc(var(--s1) * -1) calc(var(--s1) * -1) 0 var(--s2); border-radius: 999px; font-size: 20px; line-height: 32px; background: rgba(255,255,255,.8); box-shadow: 0 1px 3px rgba(17,25,29,.15); transition: background .25s; }
+.close:hover { background: #fff; }
+dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
+.pane .brand-slot { height: 128px; margin-top: var(--s3); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pane .brand-slot img { max-width: 100%; max-height: 116px; }
+.pane .brand-slot .wordmark { font-size: clamp(40px, 9vw, 96px); }
+.narrative { margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
 .narrative h2 { font-family: 'Funnel Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--fs-quote); line-height: var(--lh-quote); }
 .narrative h2 u { text-underline-offset: 4px; }
 .narrative p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s2); }
+.modal-nav { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-nav); line-height: var(--lh-nav); }
+.modal-nav button { transition: color .25s; }
+.modal-nav button:hover { color: var(--accent); }
+.modal-nav .count { font-size: var(--fs-body); font-weight: 400; }
 
-.pager { margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-nav); line-height: var(--lh-nav); }
-.pager a { transition: color .25s var(--ease); }
-.pager a:hover { color: var(--accent); }
-.pager .count { font-size: var(--fs-body); font-weight: 400; color: var(--ink); }
-
-/* About / News */
-.simple h1 { font-weight: 500; font-size: 64px; line-height: 72px; }
-.simple p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
-
-/* ---------- Page transitions ---------- */
+/* ---------- Transitions ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
-::view-transition-group(pill) { animation-duration: .7s; animation-timing-function: var(--ease); }
-
+::view-transition-group(pill), ::view-transition-group(art) { animation-duration: .65s; animation-timing-function: var(--ease); }
 @supports not (view-transition-name: none) {
   body { animation: fade .4s ease both; }
+  dialog[open] .sheet { animation: pop .35s var(--ease) both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  body { animation: none !important; }
-  .glass a, .pager a { transition: none; }
+  body, dialog[open] .sheet { animation: none !important; }
+  .card, .thumb, .glass a { transition: none; }
 }
 
-/* ---------- Small screens: nav becomes a bottom dock ---------- */
+/* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .glass { top: auto; left: 16px; right: 16px; bottom: 16px; width: auto; padding: var(--s1); border-radius: 24px; }
-  .glass .mark, .glass .sub { display: none; }
+  .glass .mark { display: none; }
   .glass ul { display: flex; justify-content: space-around; }
   .glass a { font-size: 20px; line-height: 32px; padding: 4px 12px; }
-  .page { margin-left: 20px; width: calc(100vw - 40px); padding-bottom: 128px; padding-top: var(--s5); }
-  .wordmark { font-size: clamp(40px, 10vw, 96px); }
+  .page { margin-left: 20px; width: calc(100vw - 40px); padding: var(--s5) 0 128px; }
+  .sheet { padding: var(--s3); border-radius: 28px; }
 }
 @media (max-width: 640px) {
   :root { --fs-body: 20px; --lh-body: 32px; --fs-quote: 24px; --lh-quote: 36px; --fs-nav: 20px; }
+  .simple h1, .investments h1 { font-size: 48px; line-height: 56px; }
 }
