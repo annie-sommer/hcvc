@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hero Call Ventures</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".glass a"},"eagerness":"moderate"}]}</script>
 </head>
@@ -17,22 +17,12 @@
   </ul>
 </nav>
 <main class="page home">
-  <h1>Hero Call<br>Ventures</h1>
+  <h1><span class="hc">Hero Call</span> <span class="vn">Ventures</span></h1>
   <div class="table">
-    <div class="felt" role="img" aria-label="Painted collage of a futuristic city, gamblers at a table, and a moonlit sky">
-      <video id="hero-video" autoplay muted loop playsinline preload="auto">
-        <source src="assets/hero.mp4" type="video/mp4">
-        <img src="assets/hero.gif" alt="">
-      </video>
+    <div class="felt">
+      <img src="assets/hero.gif" alt="Painted collage of a futuristic city, gamblers at a table, and a moonlit sky">
     </div>
   </div>
 </main>
-<script>
-  // respect reduced-motion: show the first frame instead of playing
-  (function () {
-    var v = document.getElementById('hero-video');
-    if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
-  })();
-</script>
 </body>
 </html>

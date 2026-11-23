@@ -180,3 +180,18 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 .felt video, .felt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* soft vignette so the image sits down into the table */
 .felt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 48px rgba(0,0,0,.4); }
+
+
+/* ---------- Home wordmark: "Hero Call" leads, "Ventures" follows ---------- */
+.home h1 {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .22em; row-gap: 0;
+  font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif; font-weight: 400;
+  letter-spacing: 0; line-height: 1; margin-bottom: var(--s5);
+  font-kerning: normal; font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+.home h1 .hc {
+  font-size: clamp(72px, 10vw, 136px); line-height: .9; letter-spacing: -.025em;
+  margin-left: -.045em; /* optical alignment: pull the H's side bearing onto the table's left edge */
+}
+.home h1 .vn { font-size: clamp(28px, 3.8vw, 54px); line-height: 1; letter-spacing: -.01em; }
