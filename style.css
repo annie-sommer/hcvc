@@ -1,205 +1,75 @@
-/* HCVC one-pager — logo, glass menu, one modal with Investments / Philosophy / Contact views */
-:root {
-  --ink: #11191d;
-  --accent: #5043df;
-  --rule: rgba(17, 25, 29, .14);
-  --nav-left: 24px;
-  --rail-clear: 240px;   /* space kept clear on both sides of the page column */
+/* HCVC — plain black-on-white one-pager; Investments / Philosophy / Contact open in a modal */
 
-  --fs-body: 22px;  --lh-body: 34px;
-  --fs-quote: 28px; --lh-quote: 40px;
-  --fs-nav: 26px;   --lh-nav: 40px;
-
-  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s8: 64px; --s12: 96px;
-  --ease: cubic-bezier(.3, 0, .2, 1);
-  --glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
-  --glass-edge: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 12px 36px rgba(17,25,29,.12), 0 1px 2px rgba(17,25,29,.08);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
+
 html { color-scheme: light; }
 body {
-  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+  background: #fff;
   color: #000;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-weight: 500;
-  background:
-    radial-gradient(60% 50% at 15% 0%, rgba(80,67,223,.14), transparent 70%),
-    radial-gradient(50% 45% at 100% 100%, rgba(224,150,110,.18), transparent 70%),
-    #ebe9e4;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
 }
-body:has(dialog[open]) { overflow: hidden; }
-body::before {
-  content: "";
-  position: fixed;
-  inset: -10%;
-  z-index: -1;
-  background: var(--art, none) center / cover;
-  filter: blur(70px) saturate(1.3);
-  opacity: .45;
-}
+main { max-width: 540px; margin: 0 auto; }
 
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2 { font-size: inherit; font-weight: bold; margin: 0; }
+h1 { text-transform: uppercase; }
+p { margin: 1em 0 0; }
 
-/* ---------- Liquid-glass menu (under the logo) ---------- */
-.glass {
-  position: relative; align-self: flex-start;
-  padding: var(--s1); border-radius: 999px;
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255,255,255,.65);
-  box-shadow: var(--glass-edge);
-}
-.glass::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,.55), transparent 60%);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(255,255,255,.9); }
-}
-.glass ul { list-style: none; position: relative; display: flex; flex-wrap: wrap; gap: 4px; }
-.glass a {
-  display: block; padding: 8px 24px; border-radius: 999px;
-  font-size: var(--fs-nav); line-height: var(--lh-nav);
-  transition: background .12s linear, box-shadow .12s linear;
-}
-.glass a:hover { background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(17,25,29,.1); }
+a { color: #000; text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 1px solid #000; outline-offset: 2px; }
 
-/* ---------- Page column ---------- */
-.page { margin-inline: auto; width: min(952px, 100vw - 2 * var(--rail-clear)); padding: var(--s8) 0 var(--s12); }
+/* Buttons that look like links */
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.link, .close { text-decoration: underline; }
 
-.pill { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; background: rgba(255,255,255,.5); }
-.home h1 { font-weight: 500; font-size: clamp(72px, 9vw, 128px); line-height: .86; margin-bottom: var(--s4); }
-.view-title { font-weight: 500; font-size: 64px; line-height: 72px; color: #000; }
-.prose { margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
-.prose p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s2); }
-.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.crumb { display: block; margin-bottom: var(--s3); font-size: var(--fs-body); line-height: var(--lh-body); transition: color .12s linear; }
-.crumb:hover { color: var(--accent); }
-
-/* ---------- Investment cards ---------- */
-.cards { list-style: none; margin-top: var(--s5); display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s3); }
-.card {
-  display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s2);
-  border-radius: 32px; color: var(--ink);
-  background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.7);
-  transition: background .15s linear, box-shadow .15s linear;
-}
-.card:hover, .card:focus-visible { background: rgba(255,255,255,.78); box-shadow: 0 16px 40px rgba(17,25,29,.12); }
-.thumb { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; filter: grayscale(1) contrast(.95); transition: filter .2s linear; }
-.card:hover .thumb, .card:focus-visible .thumb { filter: none; }
-@media (hover: none) { .thumb { filter: none; } }
-.card-brand { height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.card-brand img { max-width: 80%; max-height: 40px; }
-.card-brand .wordmark { font-size: 32px; line-height: 56px; }
-.card-title {
-  font-family: 'Funnel Sans', 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;
-  padding: 0 var(--s1) var(--s1);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-}
-
-.wordmark { font-family: 'Cal Sans', 'Inter', sans-serif; font-weight: 400; font-size: 96px; line-height: 128px; color: var(--ink); white-space: nowrap; }
+.menu, .companies { list-style: none; margin: 0; padding: 0; }
+.companies li + li { margin-top: 1em; }
+.companies { margin-top: 1em; }
 
 /* ---------- Modal ---------- */
-dialog { margin: auto; border: 0; padding: 0; background: none; max-width: none; max-height: none; color: inherit; overflow: visible; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  margin: auto; padding: 0; border: 0; background: none; color: inherit;
+  max-width: none; max-height: none; overflow: visible;
+}
 dialog:focus-visible, .sheet:focus-visible { outline: none; }
-dialog::backdrop { background: rgba(17,25,29,.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+dialog::backdrop { background: rgba(255, 255, 255, .85); }
 .sheet {
-  position: relative; width: min(960px, 100vw - 32px); max-height: calc(100dvh - 48px); overflow: auto;
-  padding: var(--s4); border-radius: 36px;
-  background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.7));
-  border: 1px solid rgba(255,255,255,.8); box-shadow: var(--glass-edge), 0 30px 80px rgba(17,25,29,.25);
-  overscroll-behavior: contain;
+  position: relative;
+  width: min(540px, 100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto; overscroll-behavior: contain;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #000;
 }
-.close { position: sticky; top: 0; float: right; z-index: 2; padding: 4px var(--s2); margin: calc(var(--s1) * -1) calc(var(--s1) * -1) 0 var(--s2); border-radius: 999px; font-size: 20px; line-height: 32px; background: rgba(255,255,255,.8); box-shadow: 0 1px 3px rgba(17,25,29,.15); transition: background .12s linear; }
-.close:hover { background: #fff; }
-dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
-.pane .brand-slot { height: 128px; margin-top: var(--s3); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.pane .brand-slot img { max-width: 100%; max-height: 116px; }
-.pane .brand-slot .wordmark { font-size: clamp(40px, 9vw, 96px); }
-.narrative { margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
-.narrative h2 { font-family: 'Funnel Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--fs-quote); line-height: var(--lh-quote); }
-.narrative h2 u { text-underline-offset: 4px; }
-.narrative p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s2); }
-.modal-nav { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-nav); line-height: var(--lh-nav); }
-.modal-nav button { transition: color .12s linear; }
-.modal-nav button:hover { color: var(--accent); }
-.modal-nav .count { font-size: var(--fs-body); font-weight: 400; }
-
-/* ---------- Transitions ---------- */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: var(--ease); }
-::view-transition-group(art) { animation-duration: .3s; animation-timing-function: var(--ease); }
-@supports not (view-transition-name: none) {
-  body { animation: fade .18s ease both; }
-  dialog[open] .sheet { animation: pop .2s var(--ease) both; }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  body, dialog[open] .sheet { animation: none !important; }
-  .card, .thumb, .glass a, .crumb { transition: none; }
-}
-
-/* ---------- Small screens ---------- */
-@media (max-width: 900px) {
-  .page { width: calc(100vw - 40px); padding: var(--s5) 0; }
-  .sheet { padding: var(--s3); border-radius: 28px; }
-}
-@media (max-width: 640px) {
-  :root { --fs-body: 20px; --lh-body: 32px; --fs-quote: 24px; --lh-quote: 36px; --fs-nav: 20px; }
-  .view-title { font-size: 48px; line-height: 56px; }
-  .glass { align-self: stretch; }
-  .glass ul { flex-wrap: nowrap; justify-content: space-between; }
-  .glass a { padding: 6px 12px; font-size: 19px; line-height: 32px; }
-}
-
-
-/* ---------- Home hero ---------- */
-.home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-.home h1 { font-size: clamp(64px, 8vw, 112px); line-height: .92; letter-spacing: -.02em; margin-bottom: var(--s5); }
-
-/* ---------- Home wordmark: "Hero Call" leads, "Ventures" follows ---------- */
-.home h1 {
-  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .22em; row-gap: 0;
-  font-family: 'EB Garamond', Georgia, serif; font-weight: 500;
-  letter-spacing: 0; line-height: 1; margin-bottom: var(--s5);
-  font-kerning: normal; font-feature-settings: "kern", "liga";
-  -webkit-font-smoothing: antialiased;
-}
-.home h1 .hc {
-  font-size: clamp(72px, 10vw, 136px); line-height: .9; letter-spacing: -.025em;
-  margin-left: -.03em; /* optical alignment of the H's side bearing */
-}
-.home h1 .vn { font-size: clamp(28px, 3.8vw, 54px); line-height: 1; letter-spacing: -.01em; }
+.close { position: sticky; top: 0; float: right; margin-left: 1em; background: #fff; }
+.crumb { display: block; margin-bottom: 1em; }
+.pager { display: flex; justify-content: space-between; margin-top: 2em; padding-top: 1em; border-top: 1px solid #000; }
 
 /* ---------- Phones: modal becomes a bottom sheet ---------- */
 @media (max-width: 640px) {
+  body { padding: 24px 16px; }
   dialog { margin: auto 0 0; width: 100%; }
+  dialog::backdrop { background: rgba(0, 0, 0, .25); }
   .sheet {
     width: 100%; max-height: calc(100dvh - 32px);
-    border-radius: 28px 28px 0 0; border-bottom: 0;
-    padding: var(--s2) var(--s3) calc(var(--s4) + env(safe-area-inset-bottom));
+    border-width: 1px 0 0; border-radius: 12px 12px 0 0;
+    padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
   }
   .sheet::before { /* grab handle */
-    content: ""; display: block; width: 40px; height: 5px; margin: 0 auto var(--s2);
-    border-radius: 999px; background: rgba(17,25,29,.22);
+    content: ""; display: block; width: 36px; height: 4px; margin: 0 auto 12px;
+    border-radius: 2px; background: #000;
   }
-  .modal-nav { margin-top: var(--s4); }
-  dialog[open] .sheet { animation: sheet-up .32s var(--ease) both; }
-  dialog[open]::backdrop { animation: backdrop-in .32s linear both; }
-  dialog.closing .sheet { animation: sheet-down .24s var(--ease) forwards; }
-  dialog.closing::backdrop { animation: backdrop-out .24s linear forwards; }
+  dialog[open] .sheet { animation: sheet-up .28s ease-out both; }
+  dialog.closing .sheet { animation: sheet-down .22s ease-in forwards; }
   @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes sheet-down { to { transform: translateY(100%); } }
-  @keyframes backdrop-in { from { opacity: 0; } }
-  @keyframes backdrop-out { to { opacity: 0; } }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  dialog[open] .sheet, dialog[open]::backdrop, dialog.closing .sheet, dialog.closing::backdrop { animation: none !important; }
+  dialog[open] .sheet, dialog.closing .sheet { animation: none !important; }
 }
-

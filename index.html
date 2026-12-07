@@ -4,19 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hero Call Ventures</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page home">
-  <h1><span class="hc">Hero Call</span> <span class="vn">Ventures</span></h1>
-  <nav class="glass menu" aria-label="Primary">
-    <ul>
-      <li><a href="#investments" data-open="investments">Investments</a></li>
-      <li><a href="#philosophy" data-open="philosophy">Philosophy</a></li>
-      <li><a href="#contact" data-open="contact">Contact</a></li>
-    </ul>
-  </nav>
+<main>
+  <h1>Hero Call Ventures</h1>
+  <ul class="menu">
+    <li><a href="#investments" data-open="investments">Investments</a></li>
+    <li><a href="#philosophy" data-open="philosophy">Philosophy</a></li>
+    <li><a href="#contact" data-open="contact">Contact</a></li>
+  </ul>
 </main>
 
 <dialog id="modal" aria-labelledby="modal-title">
@@ -25,83 +22,58 @@
 
     <!-- Investments: overview -->
     <section class="view" data-view="investments" hidden>
-      <h2 class="view-title">Investments</h2>
-      <ul class="cards">
-        <li><a class="card" href="#polymarket" data-company="polymarket">
-          <img class="thumb" src="assets/polymarket.png" alt="Painted collage of a futuristic city and people at a market table">
-          <div class="card-brand"><img src="assets/polymarket-logo.svg" alt="Polymarket" width="515" height="95"></div>
-          <p class="card-title">When others didn&rsquo;t, I doubled down on what became Polymarket.</p>
-        </a></li>
-        <li><a class="card" href="#hubbl" data-company="hubbl">
-          <img class="thumb" src="assets/hubbl.png" alt="Painted collage of a moon, satellites, and a grand hall">
-          <div class="card-brand"><img src="assets/hubbl-logo.svg" alt="Hubbl" width="500" height="116"></div>
-          <p class="card-title">Space has always been the focus of the dream.</p>
-        </a></li>
-        <li><a class="card" href="#dimensional" data-company="dimensional">
-          <img class="thumb" src="assets/dimensional.png" alt="Painted collage of robots, workshops, and a futuristic city">
-          <div class="card-brand"><span class="wordmark">DIMENSIONAL</span></div>
-          <p class="card-title">Robotics OS</p>
-        </a></li>
+      <h2>Investments</h2>
+      <ul class="companies">
+        <li><a href="#polymarket" data-company="polymarket">Polymarket</a><br>When others didn&rsquo;t, I doubled down on what became Polymarket.</li>
+        <li><a href="#hubbl" data-company="hubbl">Hubbl</a><br>Space has always been the focus of the dream.</li>
+        <li><a href="#dimensional" data-company="dimensional">Dimensional</a><br>Robotics OS</li>
       </ul>
     </section>
 
-    <!-- Investments: one pane per company -->
-    <article class="view pane" data-view="polymarket" hidden>
-      <button class="crumb" type="button" data-back>&larr; All investments</button>
-      <img class="pill art-img" src="assets/polymarket.png" alt="Painted collage of a futuristic city and people at a market table">
-      <div class="brand-slot"><img src="assets/polymarket-logo.svg" alt="Polymarket" width="515" height="95"></div>
-      <div class="narrative">
-        <h2>When others didn&rsquo;t, <u>I doubled down</u> on what became Polymarket.</h2>
-        <p>When we met, Shayne was 18 years old; we were both walking the floor of a conference, and we sparked a conversation that lasted three hours. When the conference closed, we continued talking on the phone for another hour that night. I called friends the next morning, I was certain of my read, "This guy is a superstar." Wire sent.</p>
-        <p>His first project struggled, money ran dry. It was time to pivot. We understood the news and polling aren't motivated to find truth, but money is. If we created a market where the reward for correctly predicting the future was profit, then current odds would represent the most accurate understanding of an event's probability. The market would tell the truth, and people would come to us to find it.</p>
-      </div>
+    <!-- Investments: one view per company -->
+    <article class="view" data-view="polymarket" hidden>
+      <button class="link crumb" type="button" data-back>&larr; All investments</button>
+      <h2>Polymarket</h2>
+      <p><strong>When others didn&rsquo;t, I doubled down on what became Polymarket.</strong></p>
+      <p>When we met, Shayne was 18 years old; we were both walking the floor of a conference, and we sparked a conversation that lasted three hours. When the conference closed, we continued talking on the phone for another hour that night. I called friends the next morning, I was certain of my read, "This guy is a superstar." Wire sent.</p>
+      <p>His first project struggled, money ran dry. It was time to pivot. We understood the news and polling aren't motivated to find truth, but money is. If we created a market where the reward for correctly predicting the future was profit, then current odds would represent the most accurate understanding of an event's probability. The market would tell the truth, and people would come to us to find it.</p>
     </article>
-    <article class="view pane" data-view="hubbl" hidden>
-      <button class="crumb" type="button" data-back>&larr; All investments</button>
-      <img class="pill art-img" src="assets/hubbl.png" alt="Painted collage of a moon, satellites, and a grand hall">
-      <div class="brand-slot"><img src="assets/hubbl-logo.svg" alt="Hubbl" width="500" height="116"></div>
-      <div class="narrative">
-        <h2>Space has always been the focus of the dream.</h2>
-        <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
-        <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
-        <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
-      </div>
+    <article class="view" data-view="hubbl" hidden>
+      <button class="link crumb" type="button" data-back>&larr; All investments</button>
+      <h2>Hubbl</h2>
+      <p><strong>Space has always been the focus of the dream.</strong></p>
+      <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
+      <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
+      <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
     </article>
-    <article class="view pane" data-view="dimensional" hidden>
-      <button class="crumb" type="button" data-back>&larr; All investments</button>
-      <img class="pill art-img" src="assets/dimensional.png" alt="Painted collage of robots, workshops, and a futuristic city">
-      <div class="brand-slot"><span class="wordmark">DIMENSIONAL</span></div>
-      <div class="narrative">
-        <h2>Robotics OS</h2>
-        <!-- TODO: placeholder copy duplicated from Hubbl — replace with Dimensional's story -->
-        <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
-        <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
-        <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
-      </div>
+    <article class="view" data-view="dimensional" hidden>
+      <button class="link crumb" type="button" data-back>&larr; All investments</button>
+      <h2>Dimensional</h2>
+      <p><strong>Robotics OS</strong></p>
+      <!-- TODO: placeholder copy duplicated from Hubbl — replace with Dimensional's story -->
+      <p>Connecting a device to a satellite normally requires specialized, power-hungry hardware. Hubble has developed firmware that lets their proprietary satellites talk directly to the off-the-shelf Bluetooth chips already shipping in 7B+ consumer devices a year, turning ordinary electronics into satellite-connected ones.</p>
+      <p>Existing devices are compatible with just a firmware update, requiring no new hardware. With batteries that last 5 years, Hubble will have global coverage at under $1/device/year, allowing Hubble to make communication economically viable for billions of assets that were previously uneconomic.</p>
+      <p>As an example use-case, every package of value shipped could have Hubble-enabled Bluetooth tracking with continuous real-time visibility for one-time use for 50¢, replacing existing infrastructure.</p>
     </article>
 
     <!-- Philosophy -->
     <section class="view" data-view="philosophy" hidden>
-      <h2 class="view-title">Philosophy</h2>
-      <div class="prose">
-        <!-- TODO: replace placeholder -->
-        <p>[Philosophy copy goes here.]</p>
-      </div>
+      <h2>Philosophy</h2>
+      <!-- TODO: replace placeholder -->
+      <p>[Philosophy copy goes here.]</p>
     </section>
 
     <!-- Contact -->
     <section class="view" data-view="contact" hidden>
-      <h2 class="view-title">Contact</h2>
-      <div class="prose">
-        <!-- TODO: replace placeholder -->
-        <p>[Contact details go here — e.g. an email link.]</p>
-      </div>
+      <h2>Contact</h2>
+      <!-- TODO: replace placeholder -->
+      <p>[Contact details go here — e.g. an email link.]</p>
     </section>
 
-    <div class="modal-nav" hidden>
-      <button type="button" data-step="-1">Back</button>
+    <div class="pager" hidden>
+      <button class="link" type="button" data-step="-1">&larr; Previous</button>
       <span class="count" aria-live="polite"></span>
-      <button type="button" data-step="1">Next</button>
+      <button class="link" type="button" data-step="1">Next &rarr;</button>
     </div>
   </div>
 </dialog>
@@ -112,43 +84,31 @@
   const dlg = document.getElementById('modal');
   const sheet = dlg.querySelector('.sheet');
   const views = [...dlg.querySelectorAll('.view')];
-  const nav = dlg.querySelector('.modal-nav');
+  const pager = dlg.querySelector('.pager');
   const count = dlg.querySelector('.count');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 640px)');   // bottom-sheet layout, see style.css
-  const sheetAnim = () => phone.matches && !reduce.matches;
   const isView = id => views.some(v => v.dataset.view === id);
   const isCompany = id => companies.includes(id);
   let current = null;
   let opener = null;
 
-  const thumb = id => dlg.querySelector('.card[data-company="' + id + '"] .thumb');
-  const vt = fn => {
-    if (document.startViewTransition && !reduce.matches) return document.startViewTransition(fn);
-    fn();
-    return null;
-  };
-
   function show(id) {
     current = id;
     views.forEach(v => {
       v.hidden = v.dataset.view !== id;
-      const t = v.querySelector('.view-title, .narrative h2');
-      if (t) t.id = v.hidden ? '' : 'modal-title';
+      v.querySelector('h2').id = v.hidden ? '' : 'modal-title';
     });
-    nav.hidden = !isCompany(id);
+    pager.hidden = !isCompany(id);
     if (isCompany(id)) count.textContent = (companies.indexOf(id) + 1) + ' of ' + companies.length;
-    // Tint the page background with the open company's artwork (style.css body::before).
-    document.body.style.setProperty('--art', isCompany(id) ? 'url(assets/' + id + '.png)' : 'none');
     sheet.scrollTop = 0;
     history.replaceState(null, '', '#' + id);
   }
 
   function openModal(id, trigger) {
     opener = trigger || null;
-    // On phones the sheet slides up via CSS; elsewhere use a view transition.
-    if (sheetAnim()) { show(id); if (!dlg.open) dlg.showModal(); return; }
-    vt(() => { show(id); if (!dlg.open) dlg.showModal(); });
+    show(id);
+    if (!dlg.open) dlg.showModal();
   }
 
   function closeModal() {
@@ -163,17 +123,46 @@
       sheet.style.transform = '';
       returnTo?.focus({ preventScroll: true });
     };
-    if (sheetAnim()) {
-      // Slide the sheet down (from wherever a drag left it), then close.
+    if (phone.matches && !reduce.matches) {
+      // Slide the bottom sheet down (from wherever a drag left it), then close.
       let done = false;
       const f = () => { if (!done) { done = true; finish(); } };
       dlg.classList.add('closing');
       sheet.addEventListener('animationend', f, { once: true });
       setTimeout(f, 400);
     } else {
-      vt(finish);
+      finish();
     }
   }
+
+  function backToInvestments() {
+    const id = current;
+    show('investments');
+    dlg.querySelector('[data-company="' + id + '"]').focus();
+  }
+
+  function step(dir) {
+    show(companies[(companies.indexOf(current) + dir + companies.length) % companies.length]);
+  }
+
+  document.querySelectorAll('[data-open]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); openModal(a.dataset.open, a); });
+  });
+  dlg.querySelectorAll('[data-company]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.company); });
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close]')) return closeModal();
+    if (e.target.closest('[data-back]')) return backToInvestments();
+    const s = e.target.closest('[data-step]');
+    if (s) step(Number(s.dataset.step));
+  });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
+  dlg.addEventListener('keydown', e => {
+    if (!isCompany(current)) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
 
   // Phones: drag the sheet down from the top of its content to dismiss.
   let drag = null;
@@ -191,55 +180,12 @@
     const dy = drag.dy;
     drag = null;
     if (dy > 100) return closeModal();
-    sheet.style.transition = 'transform .2s cubic-bezier(.3, 0, .2, 1)';
+    sheet.style.transition = 'transform .2s ease-out';
     sheet.style.transform = '';
     sheet.addEventListener('transitionend', () => { sheet.style.transition = ''; }, { once: true });
   };
   sheet.addEventListener('touchend', endDrag);
   sheet.addEventListener('touchcancel', endDrag);
-
-  // Card -> company detail: morph the thumbnail into the big art image.
-  function openCompany(id) {
-    const img = thumb(id);
-    img.style.viewTransitionName = 'art';
-    vt(() => { img.style.viewTransitionName = ''; show(id); });
-  }
-
-  // Company detail -> overview: morph back into the card thumbnail.
-  function backToInvestments() {
-    const id = current;
-    const img = thumb(id);
-    const t = vt(() => { show('investments'); img.style.viewTransitionName = 'art'; });
-    const done = () => {
-      img.style.viewTransitionName = '';
-      dlg.querySelector('.card[data-company="' + id + '"]').focus({ preventScroll: true });
-    };
-    if (t) t.finished.then(done, done); else done();
-  }
-
-  function step(dir) {
-    const next = companies[(companies.indexOf(current) + dir + companies.length) % companies.length];
-    vt(() => show(next));
-  }
-
-  document.querySelectorAll('[data-open]').forEach(a => {
-    a.addEventListener('click', e => { e.preventDefault(); openModal(a.dataset.open, a); });
-  });
-  dlg.querySelectorAll('.card').forEach(c => {
-    c.addEventListener('click', e => { e.preventDefault(); openCompany(c.dataset.company); });
-  });
-  dlg.addEventListener('click', e => {
-    if (e.target === dlg || e.target.closest('[data-close]')) return closeModal();
-    if (e.target.closest('[data-back]')) return backToInvestments();
-    const s = e.target.closest('[data-step]');
-    if (s) step(Number(s.dataset.step));
-  });
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
-  dlg.addEventListener('keydown', e => {
-    if (!isCompany(current)) return;
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
-  });
 
   // Deep links: #investments, #polymarket, #philosophy, #contact …
   const hash = location.hash.slice(1);

@@ -1,4 +1,4 @@
-# HCVC prototype
+# Hero Call Ventures
 
-Static one-page site: `index.html`. Investments, Philosophy and Contact open in a modal (deep-linkable via `#investments`, `#polymarket`, `#philosophy`, `#contact`).
-Images live in `assets/`: polymarket.png, hubbl.png, dimensional.png, polymarket-logo.svg, hubbl-logo.svg, DIMENSIONAL.svg
+Plain black-on-white one-page site: `index.html` + `style.css`, no build step.
+Investments, Philosophy and Contact open in a modal (bottom sheet on phones), deep-linkable via `#investments`, `#polymarket`, `#hubbl`, `#dimensional`, `#philosophy`, `#contact`.
