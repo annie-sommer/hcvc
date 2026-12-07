@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hero Call Ventures</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=EB+Garamond:wght@400;500&family=Funnel+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -115,6 +115,8 @@
   const nav = dlg.querySelector('.modal-nav');
   const count = dlg.querySelector('.count');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 640px)');   // bottom-sheet layout, see style.css
+  const sheetAnim = () => phone.matches && !reduce.matches;
   const isView = id => views.some(v => v.dataset.view === id);
   const isCompany = id => companies.includes(id);
   let current = null;
@@ -144,16 +146,57 @@
 
   function openModal(id, trigger) {
     opener = trigger || null;
+    // On phones the sheet slides up via CSS; elsewhere use a view transition.
+    if (sheetAnim()) { show(id); if (!dlg.open) dlg.showModal(); return; }
     vt(() => { show(id); if (!dlg.open) dlg.showModal(); });
   }
 
   function closeModal() {
-    vt(() => dlg.close());
-    history.replaceState(null, '', location.pathname + location.search);
+    if (!dlg.open || dlg.classList.contains('closing')) return;
     const top = isCompany(current) ? 'investments' : current;
-    (opener || document.querySelector('[data-open="' + top + '"]'))?.focus({ preventScroll: true });
+    const returnTo = opener || document.querySelector('[data-open="' + top + '"]');
+    history.replaceState(null, '', location.pathname + location.search);
     current = null;
+    const finish = () => {
+      dlg.close();
+      dlg.classList.remove('closing');
+      sheet.style.transform = '';
+      returnTo?.focus({ preventScroll: true });
+    };
+    if (sheetAnim()) {
+      // Slide the sheet down (from wherever a drag left it), then close.
+      let done = false;
+      const f = () => { if (!done) { done = true; finish(); } };
+      dlg.classList.add('closing');
+      sheet.addEventListener('animationend', f, { once: true });
+      setTimeout(f, 400);
+    } else {
+      vt(finish);
+    }
   }
+
+  // Phones: drag the sheet down from the top of its content to dismiss.
+  let drag = null;
+  sheet.addEventListener('touchstart', e => {
+    if (!phone.matches || sheet.scrollTop > 0) return;
+    drag = { y: e.touches[0].clientY, dy: 0 };
+  }, { passive: true });
+  sheet.addEventListener('touchmove', e => {
+    if (!drag) return;
+    drag.dy = Math.max(0, e.touches[0].clientY - drag.y);
+    sheet.style.transform = drag.dy ? 'translateY(' + drag.dy + 'px)' : '';
+  }, { passive: true });
+  const endDrag = () => {
+    if (!drag) return;
+    const dy = drag.dy;
+    drag = null;
+    if (dy > 100) return closeModal();
+    sheet.style.transition = 'transform .2s cubic-bezier(.3, 0, .2, 1)';
+    sheet.style.transform = '';
+    sheet.addEventListener('transitionend', () => { sheet.style.transition = ''; }, { once: true });
+  };
+  sheet.addEventListener('touchend', endDrag);
+  sheet.addEventListener('touchcancel', endDrag);
 
   // Card -> company detail: morph the thumbnail into the big art image.
   function openCompany(id) {
