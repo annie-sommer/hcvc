@@ -73,10 +73,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page { margin-inline: auto; width: min(952px, 100vw - 2 * var(--rail-clear)); padding: var(--s8) 0 var(--s12); }
 
 .pill { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 999px; background: rgba(255,255,255,.5); }
-.home .pill { view-transition-name: pill; }
 .home h1 { font-weight: 500; font-size: clamp(72px, 9vw, 128px); line-height: .86; margin-bottom: var(--s4); }
-.simple h1, .investments h1 { font-weight: 500; font-size: 64px; line-height: 72px; }
-.simple p { font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--s3); color: var(--ink); max-width: 66ch; }
+.investments h1 { font-weight: 500; font-size: 64px; line-height: 72px; }
 
 /* ---------- Investment cards ---------- */
 .cards { list-style: none; margin-top: var(--s5); display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: var(--s3); }
@@ -129,7 +127,7 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 /* ---------- Transitions ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: var(--ease); }
-::view-transition-group(pill), ::view-transition-group(art) { animation-duration: .3s; animation-timing-function: var(--ease); }
+::view-transition-group(art) { animation-duration: .3s; animation-timing-function: var(--ease); }
 @supports not (view-transition-name: none) {
   body { animation: fade .18s ease both; }
   dialog[open] .sheet { animation: pop .2s var(--ease) both; }
@@ -152,27 +150,13 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 }
 @media (max-width: 640px) {
   :root { --fs-body: 20px; --lh-body: 32px; --fs-quote: 24px; --lh-quote: 36px; --fs-nav: 20px; }
-  .simple h1, .investments h1 { font-size: 48px; line-height: 56px; }
+  .investments h1 { font-size: 48px; line-height: 56px; }
 }
 
 
 /* ---------- Home hero ---------- */
 .home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .home h1 { font-size: clamp(64px, 8vw, 112px); line-height: .92; letter-spacing: -.02em; margin-bottom: var(--s5); }
-
-/* ---------- Home hero: padded rail around the pill ---------- */
-.table {
-  width: 100%; padding: 14px; border-radius: 999px;
-  background: linear-gradient(180deg, #3d2c24 0%, #1d1512 52%, #2c1f19 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.2),
-    inset 0 -3px 6px rgba(0,0,0,.5),
-    0 36px 60px -24px rgba(17,25,29,.5),
-    0 8px 18px rgba(17,25,29,.16);
-}
-.felt { position: relative; aspect-ratio: 2 / 1; border-radius: 999px; overflow: hidden; background: #10171a; box-shadow: 0 0 0 1px rgba(0,0,0,.65); }
-.felt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.felt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 48px rgba(0,0,0,.4); }
 
 /* ---------- Home wordmark: "Hero Call" leads, "Ventures" follows ---------- */
 .home h1 {
@@ -184,6 +168,6 @@ dialog[open] .pane:not([hidden]) .art-img { view-transition-name: art; }
 }
 .home h1 .hc {
   font-size: clamp(72px, 10vw, 136px); line-height: .9; letter-spacing: -.025em;
-  margin-left: -.03em; /* optical alignment: pull the H's side bearing onto the table's left edge */
+  margin-left: -.03em; /* optical alignment of the H's side bearing */
 }
 .home h1 .vn { font-size: clamp(28px, 3.8vw, 54px); line-height: 1; letter-spacing: -.01em; }
