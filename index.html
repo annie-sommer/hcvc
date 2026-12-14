@@ -31,8 +31,7 @@
 
 <main id="content">
   <!-- Investments: list -->
-  <section class="view" data-view="investments" data-title="Investments" hidden>
-    <h2 class="title" tabindex="-1">Investments</h2>
+  <section class="view" data-view="investments" data-title="Investments" aria-label="Investments" tabindex="-1" hidden>
     <ul class="companies">
       <li><a href="#polymarket">Polymarket</a><span class="dek">When others didn&rsquo;t, I doubled down on what became Polymarket.</span></li>
       <li><a href="#hubbl">Hubbl</a><span class="dek">Space has always been the focus of the dream.</span></li>
@@ -78,15 +77,13 @@
   </article>
 
   <!-- Philosophy -->
-  <section class="view" data-view="philosophy" data-title="Philosophy" hidden>
-    <h2 class="title" tabindex="-1">Philosophy</h2>
+  <section class="view" data-view="philosophy" data-title="Philosophy" aria-label="Philosophy" tabindex="-1" hidden>
     <!-- TODO: replace placeholder -->
     <p>[Philosophy copy goes here.]</p>
   </section>
 
   <!-- Contact -->
-  <section class="view" data-view="contact" data-title="Contact" hidden>
-    <h2 class="title" tabindex="-1">Contact</h2>
+  <section class="view" data-view="contact" data-title="Contact" aria-label="Contact" tabindex="-1" hidden>
     <!-- TODO: replace placeholder -->
     <p>[Contact details go here — e.g. an email link.]</p>
   </section>
@@ -141,7 +138,9 @@
     // On navigation (not first load): start at the top and move focus to the new view's heading.
     if (!first) {
       window.scrollTo(0, 0);
-      const h = id && views.get(id).querySelector('.title');
+      // Stories focus their title; list/section views (no heading) focus the section itself.
+      const v = id && views.get(id);
+      const h = v && (v.querySelector('.title') || v);
       if (h) h.focus({ preventScroll: true });
     }
     first = false;
