@@ -87,13 +87,12 @@ h1 a:hover { color: inherit; }
 .companies { list-style: none; margin: 0; padding: 0; }
 .companies li + li { margin-top: 1.25rem; }
 
-.crumb, .pager {
+.pager {
   font-family: var(--ui);
   font-size: 14px;
   letter-spacing: .01em;
   color: var(--muted);
 }
-.crumb { display: block; width: fit-content; margin-bottom: 2rem; }
 
 .pager {
   display: flex; justify-content: space-between; align-items: baseline;
