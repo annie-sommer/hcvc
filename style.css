@@ -12,8 +12,6 @@
   --text: "EB Garamond", Garamond, Georgia, serif;
   --ui: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --measure: 612px;   /* 34em at 18px */
-  --plate: 180px;
-  --gap: 3rem;
   --pad-x: 8vw;
 }
 
@@ -33,7 +31,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.masthead, .view:not(.story) { max-width: var(--measure); }
+.masthead, .view { max-width: var(--measure); }
 
 p { margin: 0 0 1em; }
 
@@ -97,30 +95,11 @@ h1 a:hover { color: inherit; }
 }
 .crumb { display: block; width: fit-content; margin-bottom: 2rem; }
 
-/* Story layout: image stacked above the title; on wide screens, text left + image column right */
-.story-text { max-width: var(--measure); }
-.plate { display: block; width: 100%; max-width: 160px; height: auto; margin: 0 0 1.75rem; }
-@media (min-width: 901px) {
-  .story {
-    display: grid;
-    grid-template-columns: minmax(0, var(--measure)) var(--plate);
-    grid-template-areas: "crumb ." "text plate";
-    column-gap: var(--gap);
-    align-items: start;
-  }
-  .crumb { grid-area: crumb; }
-  .story-text { grid-area: text; }
-  .plate { grid-area: plate; max-width: var(--plate); margin: .35rem 0 0; }  /* nudge to the title's cap height */
-}
-
 .pager {
   display: flex; justify-content: space-between; align-items: baseline;
   max-width: var(--measure);
   margin-top: 2.5rem; padding-top: 1rem;
   border-top: var(--hairline);
-}
-@media (min-width: 901px) {
-  .pager { max-width: calc(var(--measure) + var(--gap) + var(--plate)); }
 }
 /* Arrow-only prev/next: larger glyphs, no underline, comfortable hit area */
 .pager a { font-size: 18px; line-height: 1; text-decoration: none; padding: .5rem .75rem; margin: -.5rem -.75rem; }
