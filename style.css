@@ -1,15 +1,14 @@
-/* Hero Call Ventures — single page, serif, content renders inline below the nav (hash-routed) */
+/* Hero Call Ventures — single page; Cormorant italic for the name only, Inter for everything else. Views render inline below the nav (hash-routed). */
 
 :root {
   --bg: #faf8f4;
   --ink: #1c1b19;
   --muted: #6b6560;
-  --caption: #8a837b;
   --accent: #a8322a;
   --underline: rgba(28, 27, 25, .3);
   --hairline: 1px solid rgba(28, 27, 25, .15);
   --display: "Cormorant Garamond", Garamond, Georgia, serif;
-  --text: "EB Garamond", Garamond, Georgia, serif;
+  --text: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -22,8 +21,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -68,32 +67,33 @@ h1 a:hover { color: inherit; }
 #content:not(:has(.view:not([hidden]))) { margin-top: 0; }  /* home: nothing below the nav */
 
 .title {
-  font-family: var(--display);
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 500;
-  font-style: italic;
-  line-height: 1.15;
-  margin: 0 0 .5rem;
+  line-height: 1.25;
+  margin: 0 0 .4rem;
 }
 .title:focus { outline: none; }
 
-.dek { display: block; font-style: italic; color: var(--muted); }
+.dek { display: block; color: var(--muted); }
 .story .dek { margin-bottom: 1.5em; }
 
 .companies { list-style: none; margin: 1.5rem 0 0; padding: 0; }
 .companies li + li { margin-top: 1.25rem; }
 
-.crumb { display: inline-block; margin-bottom: 2rem; font-size: 16px; }
+.crumb { display: block; width: fit-content; margin-bottom: 2rem; font-size: 15px; }
 
-/* Illustration plates (story views only) */
-.plate { margin: 0 0 1.5rem; }
-.plate img { display: block; width: 100%; max-width: 240px; height: auto; }
-.plate figcaption { margin-top: .5rem; font-style: italic; font-size: 14px; color: var(--caption); }
+/* Illustration plates (story views only): stacked above the title on small screens, floated right on wide ones */
+.plate { display: block; width: 100%; max-width: 160px; height: auto; margin: 0 0 1.5rem; }
+@media (min-width: 901px) {
+  .plate { float: right; margin: 0 0 1rem 2rem; }
+}
 
 .pager {
   display: flex; justify-content: space-between; align-items: baseline;
+  clear: both;
   margin-top: 2.5rem; padding-top: 1rem;
   border-top: var(--hairline);
+  font-size: 15px;
 }
 .pager .count { color: var(--muted); }
 
@@ -107,6 +107,6 @@ h1 a:hover { color: inherit; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
-  body { padding: 8vh 6vw 12vh; font-size: 18px; }
+  body { padding: 8vh 6vw 12vh; }
   #content { margin-top: 2.25rem; }
 }
