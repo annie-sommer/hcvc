@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="img/mural-hangar-full.webp" type="image/webp" fetchpriority="high">
 <script>if (location.hash.length > 1) document.documentElement.classList.add('routed');</script>
 </head>
-<body>
+<body class="home">
 <header class="masthead">
   <h1><a href="#" class="home-link">Hero Call Ventures</a></h1>
   <nav class="primary" aria-label="Primary">
@@ -110,6 +110,7 @@
 
     views.forEach((v, key) => { v.hidden = key !== id; });
     mural.hidden = !!id;                                   // mural shows on home only
+    document.body.classList.toggle('home', !id);           // one-screen, non-scrolling layout
     document.documentElement.classList.remove('routed');   // pre-paint guard no longer needed
 
     // Active nav item: stories belong to Investments.

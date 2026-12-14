@@ -103,14 +103,32 @@ h1 a:hover { color: inherit; }
 /* Arrow-only prev/next: larger glyphs, no underline, comfortable hit area */
 .pager a { font-size: 18px; line-height: 1; text-decoration: none; padding: .5rem .75rem; margin: -.5rem -.75rem; }
 
-/* ---------- Home mural: full-bleed, natural aspect ratio, home view only ---------- */
-.mural {
-  margin: 4rem calc(-1 * var(--pad-x)) 0;   /* break out of the side padding: exactly viewport width, no horizontal scroll */
+/* ---------- Home view: exactly one screen, never scrolls; mural fills the rest ---------- */
+html:not(.routed) body.home {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;               /* fallback */
+  height: 100dvh;
+  overflow: hidden;
+  padding-bottom: 0;
 }
-.mural img { display: block; width: 100%; height: auto; }
+body.home .masthead { flex: none; }
+body.home #content { display: none; }
+
+.mural {
+  flex: 1;
+  min-height: 0;
+  margin: 3rem calc(-1 * var(--pad-x)) 0;   /* full-bleed: cancel the side padding instead of using 100vw */
+}
+.mural picture { display: block; height: 100%; }
+.mural img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 55%;    /* keep the hangar door and the Las Vegas skyline in view */
+}
 .routed .mural { display: none; }
-/* On home the mural ends the page, so drop the bottom padding beneath it. */
-body:has(.mural:not([hidden])) { padding-bottom: 0; }
 
 /* ---------- View switching ---------- */
 .view, .pager, .mural { animation: fade-in .2s ease-out; }
