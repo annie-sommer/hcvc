@@ -1,4 +1,5 @@
-/* Hero Call Ventures — single page; Cormorant italic for the name only, Inter for everything else. Views render inline below the nav (hash-routed). */
+/* Hero Call Ventures — single page. Cormorant Garamond for the name (italic) and story titles (upright),
+   EB Garamond for text, Inter for small UI controls. Views render inline below the nav (hash-routed). */
 
 :root {
   --bg: #faf8f4;
@@ -8,7 +9,11 @@
   --underline: rgba(28, 27, 25, .3);
   --hairline: 1px solid rgba(28, 27, 25, .15);
   --display: "Cormorant Garamond", Garamond, Georgia, serif;
-  --text: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --text: "EB Garamond", Garamond, Georgia, serif;
+  --ui: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --measure: 612px;   /* 34em at 18px */
+  --plate: 180px;
+  --gap: 3rem;
 }
 
 * { box-sizing: border-box; }
@@ -21,12 +26,13 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.5;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 
-.masthead, #content { max-width: 34em; }
+.masthead, .view:not(.story) { max-width: var(--measure); }
 
 p { margin: 0 0 1em; }
 
@@ -67,35 +73,54 @@ h1 a:hover { color: inherit; }
 #content:not(:has(.view:not([hidden]))) { margin-top: 0; }  /* home: nothing below the nav */
 
 .title {
-  font-size: 1.5rem;
+  font-family: var(--display);
+  font-size: 2.2rem;
   font-weight: 500;
-  line-height: 1.25;
-  margin: 0 0 .4rem;
+  font-style: normal;
+  line-height: 1.1;
+  margin: 0 0 .5rem;
 }
 .title:focus { outline: none; }
 
 .dek { display: block; color: var(--muted); }
-.story .dek { margin-bottom: 1.5em; }
+.story .dek { font-size: 1.15rem; margin-bottom: 1.5rem; }
 
 .companies { list-style: none; margin: 1.5rem 0 0; padding: 0; }
 .companies li + li { margin-top: 1.25rem; }
 
-.crumb { display: block; width: fit-content; margin-bottom: 2rem; font-size: 15px; }
+.crumb, .pager {
+  font-family: var(--ui);
+  font-size: 14px;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+.crumb { display: block; width: fit-content; margin-bottom: 2rem; }
 
-/* Illustration plates (story views only): stacked above the title on small screens, floated right on wide ones */
-.plate { display: block; width: 100%; max-width: 160px; height: auto; margin: 0 0 1.5rem; }
+/* Story layout: image stacked above the title; on wide screens, text left + image column right */
+.story-text { max-width: var(--measure); }
+.plate { display: block; width: 100%; max-width: 160px; height: auto; margin: 0 0 1.75rem; }
 @media (min-width: 901px) {
-  .plate { float: right; margin: 0 0 1rem 2rem; }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) var(--plate);
+    grid-template-areas: "crumb ." "text plate";
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  .crumb { grid-area: crumb; }
+  .story-text { grid-area: text; }
+  .plate { grid-area: plate; max-width: var(--plate); margin: .35rem 0 0; }  /* nudge to the title's cap height */
 }
 
 .pager {
   display: flex; justify-content: space-between; align-items: baseline;
-  clear: both;
+  max-width: var(--measure);
   margin-top: 2.5rem; padding-top: 1rem;
   border-top: var(--hairline);
-  font-size: 15px;
 }
-.pager .count { color: var(--muted); }
+@media (min-width: 901px) {
+  .pager { max-width: calc(var(--measure) + var(--gap) + var(--plate)); }
+}
 
 /* ---------- View switching ---------- */
 .view, .pager { animation: fade-in .2s ease-out; }
