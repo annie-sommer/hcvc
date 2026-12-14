@@ -14,6 +14,7 @@
   --measure: 612px;   /* 34em at 18px */
   --plate: 180px;
   --gap: 3rem;
+  --pad-x: 8vw;
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +23,7 @@
 html { color-scheme: light; background: var(--bg); }
 body {
   margin: 0;
-  padding: 12vh 8vw 16vh;
+  padding: 12vh var(--pad-x) 16vh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
@@ -122,16 +123,26 @@ h1 a:hover { color: inherit; }
   .pager { max-width: calc(var(--measure) + var(--gap) + var(--plate)); }
 }
 
+/* ---------- Home mural: full-bleed, natural aspect ratio, home view only ---------- */
+.mural {
+  margin: 4rem calc(-1 * var(--pad-x)) 0;   /* break out of the side padding: exactly viewport width, no horizontal scroll */
+}
+.mural img { display: block; width: 100%; height: auto; }
+.routed .mural { display: none; }
+/* On home the mural ends the page, so drop the bottom padding beneath it. */
+body:has(.mural:not([hidden])) { padding-bottom: 0; }
+
 /* ---------- View switching ---------- */
-.view, .pager { animation: fade-in .2s ease-out; }
+.view, .pager, .mural { animation: fade-in .2s ease-out; }
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .view, .pager { animation: none; }
+  .view, .pager, .mural { animation: none; }
   a { transition: none; }
 }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
-  body { padding: 8vh 6vw 12vh; }
+  :root { --pad-x: 6vw; }
+  body { padding: 8vh var(--pad-x) 12vh; }
   #content { margin-top: 2.25rem; }
 }
