@@ -34,6 +34,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .link, .close { text-decoration: underline; }
 
 .menu, .companies { list-style: none; margin: 0; padding: 0; }
+
+nav a {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 20px;
+  color: #1c1b19;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: rgba(28, 27, 25, 0.3);
+}
+
+nav a:hover {
+  text-decoration-color: currentColor;
+}
 .companies li + li { margin-top: 1em; }
 .companies { margin-top: 1em; }
 
