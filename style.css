@@ -84,7 +84,7 @@ h1 a:hover { color: inherit; }
 .title:focus, .view:focus { outline: none; }
 
 .dek { display: block; color: var(--muted); }
-.story .dek { font-size: 1.15rem; margin-bottom: 1.5rem; }
+.story .title { margin-bottom: 1.25rem; }
 
 .companies { list-style: none; margin: 0; padding: 0; }
 .companies li + li { margin-top: 1.25rem; }
