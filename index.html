@@ -101,9 +101,8 @@
 
   <!-- Shared prev/next row, shown on story views -->
   <nav class="pager" aria-label="More investments" hidden>
-    <a data-step="-1" href="#">&larr; Previous</a>
-    <span class="count" aria-live="polite"></span>
-    <a data-step="1" href="#">Next &rarr;</a>
+    <a data-step="-1" href="#" aria-label="Previous investment">&larr;</a>
+    <a data-step="1" href="#" aria-label="Next investment">&rarr;</a>
   </nav>
 </main>
 
@@ -116,7 +115,6 @@
   const pager = document.querySelector('.pager');
   const prev = pager.querySelector('[data-step="-1"]');
   const next = pager.querySelector('[data-step="1"]');
-  const count = pager.querySelector('.count');
   const siteTitle = 'Hero Call Ventures';
   const mural = document.querySelector('.mural');
   let first = true;
@@ -144,7 +142,6 @@
       const n = stories.length;
       prev.href = '#' + stories[(i - 1 + n) % n];
       next.href = '#' + stories[(i + 1) % n];
-      count.textContent = (i + 1) + ' of ' + n;
     }
 
     document.title = id ? views.get(id).dataset.title + ' · ' + siteTitle : siteTitle;

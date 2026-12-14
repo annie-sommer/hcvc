@@ -122,6 +122,8 @@ h1 a:hover { color: inherit; }
 @media (min-width: 901px) {
   .pager { max-width: calc(var(--measure) + var(--gap) + var(--plate)); }
 }
+/* Arrow-only prev/next: larger glyphs, no underline, comfortable hit area */
+.pager a { font-size: 18px; line-height: 1; text-decoration: none; padding: .5rem .75rem; margin: -.5rem -.75rem; }
 
 /* ---------- Home mural: full-bleed, natural aspect ratio, home view only ---------- */
 .mural {
