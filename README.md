@@ -1,4 +1,5 @@
 # Hero Call Ventures
 
-Plain black-on-white one-page site: `index.html` + `style.css`, no build step.
-Investments, Philosophy and Contact open in a modal (bottom sheet on phones), deep-linkable via `#investments`, `#polymarket`, `#hubbl`, `#dimensional`, `#philosophy`, `#contact`.
+Single-page site: `index.html` + `style.css`, plain HTML/CSS/JS, no build step.
+Views render inline below the nav via hash routing: `#investments`, `#polymarket`, `#hubbl`, `#dimensional`, `#philosophy`, `#contact` (no hash = home).
+Illustration plates live in `img/`.

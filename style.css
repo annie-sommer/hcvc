@@ -1,96 +1,112 @@
-/* HCVC — plain black-on-white one-pager; Investments / Philosophy / Contact open in a modal */
+/* Hero Call Ventures — single page, serif, content renders inline below the nav (hash-routed) */
+
+:root {
+  --bg: #faf8f4;
+  --ink: #1c1b19;
+  --muted: #6b6560;
+  --caption: #8a837b;
+  --accent: #a8322a;
+  --underline: rgba(28, 27, 25, .3);
+  --hairline: 1px solid rgba(28, 27, 25, .15);
+  --display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --text: "EB Garamond", Garamond, Georgia, serif;
+}
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { color-scheme: light; }
+html { color-scheme: light; background: var(--bg); }
 body {
   margin: 0;
-  padding: 40px 20px;
-  background: #faf8f4;
-  color: #000;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
+  padding: 12vh 8vw 16vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 19px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
-main { max-width: 540px; margin: 0 auto; }
 
-h1, h2 { font-size: inherit; font-weight: bold; margin: 0; }
+.masthead, #content { max-width: 34em; }
+
+p { margin: 0 0 1em; }
+
+/* ---------- Links ---------- */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--underline);
+  transition: color .15s, text-decoration-color .15s;
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Masthead: name + nav ---------- */
 h1 {
-  font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+  font-family: var(--display);
   font-size: 1.6rem;
   font-weight: 500;
   font-style: italic;
   letter-spacing: 0;
+  line-height: 1.2;
   margin: 0 0 1.5rem;
 }
-p { margin: 1em 0 0; }
+h1 a { text-decoration: none; }
+h1 a:hover { color: inherit; }
 
-a { color: #000; text-decoration: underline; }
-a:focus-visible, button:focus-visible { outline: 1px solid #000; outline-offset: 2px; }
+.primary ul { list-style: none; margin: 0; padding: 0; }
+.primary a { transition: color .15s, text-decoration-color .15s, opacity .15s; }
+/* When a section is open, dim the other nav items and give the active one a solid underline. */
+.has-section .primary a:not([aria-current]) { opacity: .55; }
+.has-section .primary a:not([aria-current]):hover { opacity: 1; }
+.primary a[aria-current] { text-decoration-color: currentColor; }
 
-/* Buttons that look like links */
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.link, .close { text-decoration: underline; }
+/* ---------- Content area ---------- */
+#content { margin-top: 3rem; }
+#content:not(:has(.view:not([hidden]))) { margin-top: 0; }  /* home: nothing below the nav */
 
-.menu, .companies { list-style: none; margin: 0; padding: 0; }
+.title {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  margin: 0 0 .5rem;
+}
+.title:focus { outline: none; }
 
-nav a {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 20px;
-  color: #1c1b19;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: rgba(28, 27, 25, 0.3);
+.dek { display: block; font-style: italic; color: var(--muted); }
+.story .dek { margin-bottom: 1.5em; }
+
+.companies { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.companies li + li { margin-top: 1.25rem; }
+
+.crumb { display: inline-block; margin-bottom: 2rem; font-size: 16px; }
+
+/* Illustration plates (story views only) */
+.plate { margin: 0 0 1.5rem; }
+.plate img { display: block; width: 100%; max-width: 240px; height: auto; }
+.plate figcaption { margin-top: .5rem; font-style: italic; font-size: 14px; color: var(--caption); }
+
+.pager {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 2.5rem; padding-top: 1rem;
+  border-top: var(--hairline);
+}
+.pager .count { color: var(--muted); }
+
+/* ---------- View switching ---------- */
+.view, .pager { animation: fade-in .2s ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .view, .pager { animation: none; }
+  a { transition: none; }
 }
 
-nav a:hover {
-  text-decoration-color: currentColor;
-}
-.companies li + li { margin-top: 1em; }
-.companies { margin-top: 1em; }
-
-/* ---------- Modal ---------- */
-body:has(dialog[open]) { overflow: hidden; }
-dialog {
-  margin: auto; padding: 0; border: 0; background: none; color: inherit;
-  max-width: none; max-height: none; overflow: visible;
-}
-dialog:focus-visible, .sheet:focus-visible { outline: none; }
-dialog::backdrop { background: rgba(250, 248, 244, .85); }
-.sheet {
-  position: relative;
-  width: min(540px, 100vw - 32px);
-  max-height: calc(100dvh - 48px);
-  overflow: auto; overscroll-behavior: contain;
-  padding: 20px;
-  background: #faf8f4;
-  border: 1px solid #000;
-}
-.close { position: sticky; top: 0; float: right; margin-left: 1em; background: #faf8f4; }
-.crumb { display: block; margin-bottom: 1em; }
-.pager { display: flex; justify-content: space-between; margin-top: 2em; padding-top: 1em; border-top: 1px solid #000; }
-
-/* ---------- Phones: modal becomes a bottom sheet ---------- */
+/* ---------- Small screens ---------- */
 @media (max-width: 640px) {
-  body { padding: 24px 16px; }
-  dialog { margin: auto 0 0; width: 100%; }
-  dialog::backdrop { background: rgba(0, 0, 0, .25); }
-  .sheet {
-    width: 100%; max-height: calc(100dvh - 32px);
-    border-width: 1px 0 0; border-radius: 12px 12px 0 0;
-    padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
-  }
-  .sheet::before { /* grab handle */
-    content: ""; display: block; width: 36px; height: 4px; margin: 0 auto 12px;
-    border-radius: 2px; background: #000;
-  }
-  dialog[open] .sheet { animation: sheet-up .28s ease-out both; }
-  dialog.closing .sheet { animation: sheet-down .22s ease-in forwards; }
-  @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-  @keyframes sheet-down { to { transform: translateY(100%); } }
-}
-@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  dialog[open] .sheet, dialog.closing .sheet { animation: none !important; }
+  body { padding: 8vh 6vw 12vh; font-size: 18px; }
+  #content { margin-top: 2.25rem; }
 }
