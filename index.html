@@ -38,17 +38,6 @@
     <source srcset="img/mural-hangar-full.webp" type="image/webp">
     <img src="img/mural-hangar-full.jpg" alt="Painted mural of a hangar opening onto a runway and the Las Vegas skyline at dusk" width="3200" height="1472" fetchpriority="high" decoding="async">
   </picture>
-  <!-- Home footer, overlaid on the bottom of the mural -->
-  <footer class="mural-footer">
-    <div class="mf-row">
-      <!-- TODO: replace [YEAR] and [EMAIL] (both the link text and the mailto:) -->
-      <p class="mf-id">Hero Call Ventures &middot; Est. [YEAR] &middot; <a href="mailto:[EMAIL]">[EMAIL]</a></p>
-      <p class="mf-clocks">
-        <span class="mf-clock"><span class="mf-city">San Francisco / Las Vegas</span> <span class="mf-time" data-tz="America/Los_Angeles"></span></span>
-        <span class="mf-clock"><span class="mf-city">New York</span> <span class="mf-time" data-tz="America/New_York"></span></span>
-      </p>
-    </div>
-  </footer>
 </div>
 
 <main id="content">
@@ -162,21 +151,6 @@
       render();
     }
   });
-
-  // Footer clocks: h:mm a in each city, ticking at the top of every minute.
-  const clocks = [...document.querySelectorAll('.mf-time')].map(el => ({
-    el, fmt: new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit' })
-  }));
-  let clockTimer;
-  function tick() {
-    const now = new Date();
-    clocks.forEach(c => { c.el.textContent = c.fmt.format(now); });
-    clearTimeout(clockTimer);
-    clockTimer = setTimeout(tick, 60000 - (Date.now() % 60000) + 20);  // next :00
-  }
-  tick();
-  // Background tabs throttle timers; resync as soon as the page is visible again.
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
   window.addEventListener('hashchange', render);
   window.addEventListener('popstate', render);
