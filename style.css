@@ -154,6 +154,37 @@ body.home #content { display: none; }
 }
 .routed .mural { display: none; }
 
+/* ---------- Persistent footer ---------- */
+.site-footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 2px 2rem;
+  padding: 7px var(--pad-x) calc(7px + env(safe-area-inset-bottom));   /* text lines up with the name and nav */
+  border-top: var(--hairline);                                          /* full-width divider */
+  background: var(--bg);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.site-footer p { margin: 0; }
+.sf-clocks { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.sf-clock + .sf-clock { margin-left: 1.5em; }
+.sf-time { color: var(--ink); }
+/* Home: transparent over the mural, white text */
+html:not(.routed) body.home .site-footer {
+  background: none;
+  border-top-color: rgba(255, 255, 255, .6);
+  color: rgba(255, 255, 255, .75);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+html:not(.routed) body.home .sf-time,
+html:not(.routed) body.home .site-footer a { color: #fff; }
+html:not(.routed) body.home .site-footer a { text-decoration-color: rgba(255, 255, 255, .4); }
+html:not(.routed) body.home .site-footer a:hover { text-decoration-color: #fff; }
+@media (max-width: 640px) {
+  .site-footer { flex-direction: column; align-items: flex-start; }
+}
+
 /* ---------- View switching ---------- */
 .view, .pager, .mural { animation: fade-in .2s ease-out; }
 @keyframes fade-in { from { opacity: 0; } }

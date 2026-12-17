@@ -27,7 +27,6 @@
     <ul>
       <li><a href="#investments" data-section="investments">Investments</a></li>
       <li><a href="#philosophy" data-section="philosophy">Philosophy</a></li>
-      <li><a href="#contact" data-section="contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -99,12 +98,6 @@
     </section>
   </section>
 
-  <!-- Contact -->
-  <section class="view" data-view="contact" data-title="Contact" aria-label="Contact" tabindex="-1" hidden>
-    <!-- TODO: replace placeholder -->
-    <p>[Contact details go here — e.g. an email link.]</p>
-  </section>
-
   <!-- Shared prev/next row, shown on story views -->
   <nav class="pager" aria-label="More investments" hidden>
     <a data-step="-1" href="#" aria-label="Previous investment">&larr;</a>
@@ -112,9 +105,19 @@
   </nav>
 </main>
 
+<!-- Persistent footer: overlays the bottom of the mural on home, sits on the page background elsewhere -->
+<footer class="site-footer">
+  <!-- TODO: replace [YEAR] and [EMAIL] (both the link text and the mailto:) -->
+  <p class="sf-id">Hero Call Ventures &middot; Est. [YEAR] &middot; <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+  <p class="sf-clocks">
+    <span class="sf-clock"><span class="sf-city">San Francisco / Las Vegas</span> <span class="sf-time" data-tz="America/Los_Angeles"></span></span>
+    <span class="sf-clock"><span class="sf-city">New York</span> <span class="sf-time" data-tz="America/New_York"></span></span>
+  </p>
+</footer>
+
 <script>
 (() => {
-  // Hash router: #investments, #polymarket, #hubbl, #dimensional, #philosophy, #contact; no hash = home.
+  // Hash router: #investments, #polymarket, #hubbl, #dimensional, #philosophy; no hash = home.
   const stories = ['polymarket', 'hubbl', 'dimensional'];
   const views = new Map([...document.querySelectorAll('.view')].map(v => [v.dataset.view, v]));
   const navLinks = [...document.querySelectorAll('.primary a')];
@@ -172,6 +175,21 @@
       render();
     }
   });
+
+  // Footer clocks: h:mm a in each city, ticking at the top of every minute.
+  const clocks = [...document.querySelectorAll('.sf-time')].map(el => ({
+    el, fmt: new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit' })
+  }));
+  let clockTimer;
+  function tick() {
+    const now = new Date();
+    clocks.forEach(c => { c.el.textContent = c.fmt.format(now); });
+    clearTimeout(clockTimer);
+    clockTimer = setTimeout(tick, 60000 - (Date.now() % 60000) + 20);  // next :00
+  }
+  tick();
+  // Background tabs throttle timers; resync as soon as the page is visible again.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
   window.addEventListener('hashchange', render);
   window.addEventListener('popstate', render);
