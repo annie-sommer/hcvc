@@ -88,7 +88,7 @@ h1 a:hover { color: inherit; }
 .companies li + li { margin-top: 1.25rem; }
 
 /* ---------- Investments: fund results ---------- */
-.results { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: var(--hairline); }
+.results { margin-top: 2.5rem; padding-top: 2.5rem; border-top: var(--hairline); }
 .results-lede { margin-bottom: 1.5rem; }
 .ledger { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
 .ledger div { display: flex; align-items: baseline; }
