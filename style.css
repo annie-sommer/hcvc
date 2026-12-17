@@ -12,7 +12,7 @@
   --text: "EB Garamond", Garamond, Georgia, serif;
   --ui: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --measure: 612px;   /* 34em at 18px */
-  --pad-x: 8vw;
+  --pad-x: clamp(1.5rem, 7vw, 7rem);   /* the one margin: sides, top, and the gap below the nav */
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +21,7 @@
 html { color-scheme: light; background: var(--bg); }
 body {
   margin: 0;
-  padding: 12vh var(--pad-x) 16vh;
+  padding: var(--pad-x) var(--pad-x) 16vh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
@@ -68,7 +68,7 @@ h1 a:hover { color: inherit; }
 .primary a[aria-current] { text-decoration-color: currentColor; }
 
 /* ---------- Content area ---------- */
-#content { margin-top: 3rem; }
+#content { margin-top: var(--pad-x); }
 #content:not(:has(.view:not([hidden]))) { margin-top: 0; }  /* home: nothing below the nav */
 
 .title {
@@ -142,7 +142,7 @@ body.home #content { display: none; }
 .mural {
   flex: 1;
   min-height: 0;
-  margin: 3rem calc(-1 * var(--pad-x)) 0;   /* full-bleed: cancel the side padding instead of using 100vw */
+  margin: var(--pad-x) calc(-1 * var(--pad-x)) 0;   /* full-bleed: cancel the side padding instead of using 100vw */
 }
 .mural picture { display: block; height: 100%; }
 .mural img {
@@ -193,9 +193,3 @@ html:not(.routed) body.home .site-footer a:hover { text-decoration-color: #fff; 
   a { transition: none; }
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 640px) {
-  :root { --pad-x: 6vw; }
-  body { padding: 8vh var(--pad-x) 12vh; }
-  #content { margin-top: 2.25rem; }
-}
