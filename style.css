@@ -104,13 +104,6 @@ h1 a:hover { color: inherit; }
 .ledger-minor { margin-top: 1.5rem; font-size: 15px; color: var(--muted); }
 .ledger-minor dd { font-weight: 400; }
 .ledger-minor dt::after { border-bottom-color: rgba(20, 24, 28, .2); }
-.results-close {
-  font-family: var(--display);
-  font-size: 1.6rem;
-  font-weight: 500;
-  line-height: 1.1;
-  margin: 2.5rem 0 0;
-}
 @media (min-width: 641px) {
   .ledger-minor { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
 }
