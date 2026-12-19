@@ -1,4 +1,4 @@
-/* Hero Call Ventures — single page. Cormorant Garamond for the name (italic) and story titles (upright),
+/* Hero Call Ventures — single page. SVG logo in the header; Cormorant Garamond for titles,
    EB Garamond for text, Inter for small UI controls. Views render inline below the nav (hash-routed). */
 
 :root {
@@ -47,18 +47,11 @@ a {
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 
-/* ---------- Masthead: name + nav ---------- */
-h1 {
-  font-family: var(--display);
-  font-size: 2rem;     /* keep >= 1.25x the story title (1.6rem) */
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: 0;
-  line-height: 1.2;
-  margin: 0 0 1.5rem;
-}
-h1 a { text-decoration: none; }
-h1 a:hover { color: inherit; }
+/* ---------- Masthead: logo + nav ---------- */
+h1 { margin: 0 0 1.5rem; line-height: 0; }   /* same gap to the nav as the old name had */
+h1 a { display: block; width: fit-content; text-decoration: none; }
+.logo { display: block; height: 44px; width: auto; }
+@media (max-width: 640px) { .logo { height: 36px; } }
 
 .primary ul { list-style: none; margin: 0; padding: 0; }
 .primary a { transition: color .15s, text-decoration-color .15s; }
@@ -73,7 +66,7 @@ h1 a:hover { color: inherit; }
 
 .title {
   font-family: var(--display);
-  font-size: 1.6rem;   /* site name is 2rem = 1.25x */
+  font-size: 1.6rem;
   font-weight: 500;
   font-style: normal;
   line-height: 1.1;
