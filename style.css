@@ -10,9 +10,12 @@
   --hairline: 1px solid rgba(20, 24, 28, .12);
   --display: "Cormorant Garamond", Garamond, Georgia, serif;
   --text: "EB Garamond", Garamond, Georgia, serif;
+  --nav: "Funnel Display", "Inter", system-ui, sans-serif;
   --ui: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --measure: 612px;   /* 34em at 18px */
-  --pad-x: clamp(1.5rem, 7vw, 7rem);   /* the one margin: sides, top, and the gap below the nav */
+  --pad-x: clamp(1.5rem, 7vw, 7rem);   /* side margins */
+  --head-top: 48px;                    /* space above the logo */
+  --head-bottom: 40px;                 /* space below the nav, to the mural or the content */
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +24,7 @@
 html { color-scheme: light; background: var(--bg); }
 body {
   margin: 0;
-  padding: var(--pad-x) var(--pad-x) 16vh;
+  padding: var(--head-top) var(--pad-x) 16vh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
@@ -48,20 +51,31 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 
 /* ---------- Masthead: logo + nav ---------- */
-h1 { margin: 0 0 1.5rem; line-height: 0; }   /* same gap to the nav as the old name had */
+h1 { margin: 0 0 28px; line-height: 0; }   /* nav sits 28px below the logo */
 h1 a { display: block; width: fit-content; text-decoration: none; }
-.logo { display: block; height: 44px; width: auto; }
-@media (max-width: 640px) { .logo { height: 36px; } }
+.logo { display: block; height: 32px; width: auto; }
 
-.primary ul { list-style: none; margin: 0; padding: 0; }
-.primary a { transition: color .15s, text-decoration-color .15s; }
+.primary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.primary a {
+  font-family: var(--nav);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  transition: color .15s, text-decoration-color .15s;
+}
+@media (max-width: 640px) {
+  .logo { height: 28px; }
+  .primary ul { gap: 8px 20px; }   /* 28px gaps need 343px; a 390px phone has 335px */
+}
 /* When a section is open, dim the other nav items and give the active one a solid underline. */
 .has-section .primary a:not([aria-current]) { color: var(--muted); }
 .has-section .primary a:not([aria-current]):hover { color: var(--accent); }
 .primary a[aria-current] { text-decoration-color: currentColor; }
 
 /* ---------- Content area ---------- */
-#content { margin-top: var(--pad-x); }
+#content { margin-top: var(--head-bottom); }
 #content:not(:has(.view:not([hidden]))) { margin-top: 0; }  /* home: nothing below the nav */
 
 .title {
@@ -135,7 +149,16 @@ body.home #content { display: none; }
 .mural {
   flex: 1;
   min-height: 0;
-  margin: var(--pad-x) calc(-1 * var(--pad-x)) 0;   /* full-bleed: cancel the side padding instead of using 100vw */
+  position: relative;
+  margin: var(--head-bottom) calc(-1 * var(--pad-x)) 0;   /* full-bleed: cancel the side padding instead of using 100vw */
+}
+/* Darken the bottom of the mural so the white footer text and hairline read */
+.mural::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45));
+  pointer-events: none;
 }
 .mural picture { display: block; height: 100%; }
 .mural img {
@@ -165,7 +188,7 @@ body.home #content { display: none; }
 /* Home: transparent over the mural, white text */
 html:not(.routed) body.home .site-footer {
   background: none;
-  border-top-color: rgba(255, 255, 255, .6);
+  border-top-color: rgba(255, 255, 255, .5);
   color: rgba(255, 255, 255, .75);
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
