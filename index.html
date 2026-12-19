@@ -232,8 +232,8 @@
       float d = length(p - u_mouse) / min(u_res.x, u_res.y);
       float near = u_hover * smoothstep(.42, 0., d);
 
-      // Dither cells are 2 CSS px; the pattern drifts a touch with the cursor so it shimmers as you move.
-      vec2 cell = floor(p / (2. * u_dpr)) + floor(u_mouse / (6. * u_dpr));
+      // Dither cells are 1 CSS px; the pattern drifts a touch with the cursor so it shimmers as you move.
+      vec2 cell = floor(p / u_dpr) + floor(u_mouse / (6. * u_dpr));
       float t = bayer8(cell) - .5;
       float levels = mix(6., 4., near);
       vec3 q = floor(c * levels + .5 + t) / levels;
