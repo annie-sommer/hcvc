@@ -67,7 +67,6 @@ h1 a { display: block; width: fit-content; text-decoration: none; }
 }
 @media (max-width: 640px) {
   .logo { height: 28px; }
-  .primary ul { gap: 8px 20px; }   /* 28px gaps need 343px; a 390px phone has 335px */
 }
 /* When a section is open, dim the other nav items and give the active one a solid underline. */
 .has-section .primary a:not([aria-current]) { color: var(--muted); }

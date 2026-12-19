@@ -30,7 +30,6 @@
     <ul>
       <li><a href="#investments" data-section="investments">Investments</a></li>
       <li><a href="#philosophy" data-section="philosophy">Philosophy</a></li>
-      <li><a href="#contact" data-section="contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -102,12 +101,6 @@
     </section>
   </section>
 
-  <!-- Contact -->
-  <section class="view" data-view="contact" data-title="Contact" aria-label="Contact" tabindex="-1" hidden>
-    <!-- TODO: replace placeholder -->
-    <p>[Contact details go here — e.g. an email link.]</p>
-  </section>
-
   <!-- Shared prev/next row, shown on story views -->
   <nav class="pager" aria-label="More investments" hidden>
     <a data-step="-1" href="#" aria-label="Previous investment">&larr;</a>
@@ -125,7 +118,7 @@
 
 <script>
 (() => {
-  // Hash router: #investments, #polymarket, #hubbl, #dimensional, #philosophy, #contact; no hash = home.
+  // Hash router: #investments, #polymarket, #hubbl, #dimensional, #philosophy; no hash = home.
   const stories = ['polymarket', 'hubbl', 'dimensional'];
   const views = new Map([...document.querySelectorAll('.view')].map(v => [v.dataset.view, v]));
   const navLinks = [...document.querySelectorAll('.primary a')];
