@@ -168,7 +168,6 @@ body.home #content { display: none; }
 }
 .site-footer p { margin: 0; }
 .sf-clocks { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-.sf-clock + .sf-clock { margin-left: 1.5em; }
 .sf-time { color: var(--ink); }
 /* Home: transparent over the mural, white text */
 html:not(.routed) body.home .site-footer {
